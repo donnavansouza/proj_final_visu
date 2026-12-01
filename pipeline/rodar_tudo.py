@@ -4,10 +4,10 @@ Uso (da raiz do projeto):  python pipeline/rodar_tudo.py
 
 Ficam de fora as etapas que dependem de arquivos de fora do repositório:
   coleta_ibge_cnes.py   (baixa da internet; o resultado já está em dados/brutos/ibge e cnes)
-  base_municipal.py     (precisa dos óbitos cases_*.csv.gz; ver docs/06)
+  base_municipal.py     (precisa dos óbitos cases_*.csv.gz, de fora do repositório)
   microdados filtrar    (precisa dos 5 CSVs originais do OpenDataSUS, ~13 GB)
 As etapas de microdados (agregar e series) só rodam se dados/brutos/microdados_CE/ existir
-no seu computador (ele não vai para o GitHub; ver docs/06).
+no seu computador (ele não vai para o GitHub).
 """
 import subprocess
 import sys
@@ -29,6 +29,7 @@ ETAPAS = [
 ]
 
 sys.stdout.reconfigure(encoding="utf-8")  # acentos no console do Windows
+(RAIZ / "relatorios").mkdir(exist_ok=True)  # os scripts gravam ali os registros de validação
 
 for i, (nome, cmd) in enumerate(ETAPAS, 1):
     if cmd[0] == "microdados_vacinacao.py" and not MICRO.exists():

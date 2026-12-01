@@ -1,8 +1,6 @@
 """
 Coleta das bases pendentes do projeto "Quem ficou para trás?" (Ceará).
 
-Rode no seu computador (o ambiente do Claude não alcança IBGE nem DATASUS):
-
     pip install requests pandas dbfread
     python pipeline/coleta_ibge_cnes.py            # faz tudo
     python pipeline/coleta_ibge_cnes.py sidra      # só as tabelas do Censo 2022
